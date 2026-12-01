@@ -1,0 +1,12 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const Module = require('node:module');
+const file = path.join(__dirname, 'server.js');
+const code = fs.readFileSync(file, 'utf8');
+const marker = 'var Kn = {';
+if (!code.includes(marker) || !code.includes('xo.find(')) throw Error('Phien ban server.js khong tuong thich');
+const server = new Module(file, module);
+server.filename = file;
+server.paths = Module._nodeModulePaths(__dirname);
+process.argv[1] = file;
+server._compile(code.replace(marker, 'xo.push(...require("./maps-40-60.json"));\n' + marker), file);
